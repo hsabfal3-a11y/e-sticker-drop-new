@@ -250,12 +250,12 @@ const tg = window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
 
 const packs = [
- {id:1,name:"قطط لطيفة",emoji:"🐱",desc:"ملصقات قطط مرحة",cat:"animals"},
- {id:2,name:"بطة رهيبة",emoji:"🐤",desc:"تعبيرات مضحكة ومميزة",cat:"fun"},
- {id:3,name:"باندا كيوت",emoji:"🐼",desc:"لحظات لطيفة ومضحكة",cat:"animals"},
- {id:4,name:"قلوب ومشاعر",emoji:"💖",desc:"عبّر عن مشاعرك",cat:"love"},
- {id:5,name:"أبطال الألعاب",emoji:"🎮",desc:"ملصقات لعشاق الألعاب",cat:"games"},
- {id:6,name:"عالم الرياضة",emoji:"⚽",desc:"حماس وتشجيع",cat:"sport"}
+ {id:1,name:"قطط لطيفة",emoji:"🐱",desc:"9 إيموجيات قطط كرتونية ثلاثية الأبعاد",cat:"animals",count:9},
+ {id:2,name:"بطة رهيبة",emoji:"🐤",desc:"9 إيموجيات بطات مرحة ومضحكة",cat:"fun",count:9},
+ {id:3,name:"باندا كيوت",emoji:"🐼",desc:"9 إيموجيات باندا لطيفة",cat:"animals",count:9},
+ {id:4,name:"قلوب ومشاعر",emoji:"💖",desc:"9 إيموجيات حب ومشاعر",cat:"love",count:9},
+ {id:5,name:"أبطال الألعاب",emoji:"🎮",desc:"9 إيموجيات ألعاب وحماس",cat:"games",count:9},
+ {id:6,name:"عالم الرياضة",emoji:"⚽",desc:"9 إيموجيات رياضية متنوعة",cat:"sport",count:9}
 ];
 let favorites = JSON.parse(localStorage.getItem("sd_favs")||"[]");
 let activeCategory = "all";
