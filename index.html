@@ -294,6 +294,17 @@ function toggleFav(id){
  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
  localStorage.setItem("sd_favs",JSON.stringify(favorites));render();
 }
+async
+// روابط حزم تيليجرام: نضيف الروابط الحقيقية بعد نشر الحزم عبر @Stickers
+const packTelegramLinks = {
+  1: "",
+  2: "",
+  3: "",
+  4: "",
+  5: "",
+  6: ""
+};
+
 async function openPack(id) {
   const p = packs.find(x => x.id === id);
   if (!p) return;
@@ -336,8 +347,19 @@ async function openPack(id) {
     console.error("سبب الفشل:", error.description || error.message);
   }
 
-  toast("سيتم ربط حزمة " + p.name + " برابط تيليجرام قريباً");
+  const url = packTelegramLinks[id];
+
+  if (url) {
+    if (window.Telegram?.WebApp?.openTelegramLink) {
+      window.Telegram.WebApp.openTelegramLink(url);
+    } else {
+      window.location.href = url;
+    }
+  } else {
+    toast("حزمة " + p.name + " قيد التجهيز وستتوفر قريباً ❤️");
+  }
 }
+
 function showPage(page){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById(page+"Page").classList.add("active");
