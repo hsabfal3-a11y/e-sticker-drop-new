@@ -294,21 +294,49 @@ function toggleFav(id){
  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
  localStorage.setItem("sd_favs",JSON.stringify(favorites));render();
 }
-async function openPack(id){
- const p=packs.find(x=>x.id===id);
- if(!p) return;
+async function openPack(id) {
+  const p = packs.find(x => x.id === id);
+  if (!p) return;
 
- try {
-   if(!window.Adsun || typeof window.Adsun.init !== "function"){
-     throw new Error("Adsun SDK غير متاح");
-   }
-   const adController = window.Adsun.init({blockId:"50370"});
-   await adController.show();
- } catch(error) {
-   console.warn("Adsun:", error);
- }
+  try {
+    if (!window.Adsun) {
+      throw new Error("Adsun SDK لم يتم تحميله");
+    }
 
- toast("سيتم ربط حزمة "+p.name+" برابط تيليجرام قريباً");
+    let controller = window.__stickerDropAdController;
+
+    if (!controller) {
+      controller = window.Adsun.init({
+        blockId: "50370",
+        debug: true,
+        debugConsole: true,
+        debugBannerType: "FullscreenMedia"
+      });
+
+      window.__stickerDropAdController = controller;
+
+      controller.addEventListener("onStart", () => {
+        console.log("Adsun: بدأ عرض الإعلان");
+      });
+
+      controller.addEventListener("onBannerNotFound", () => {
+        console.warn("Adsun: لا يوجد إعلان متاح");
+      });
+
+      controller.addEventListener("onError", error => {
+        console.error("Adsun Error:", error);
+      });
+    }
+
+    const result = await controller.show();
+    console.log("Adsun Result:", result);
+
+  } catch (error) {
+    console.error("Adsun Failed:", error);
+    console.error("سبب الفشل:", error.description || error.message);
+  }
+
+  toast("سيتم ربط حزمة " + p.name + " برابط تيليجرام قريباً");
 }
 function showPage(page){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
