@@ -329,6 +329,7 @@ document.getElementById("menuBtn").addEventListener("click",()=>toast("أهلا�
 render();
 </script>
 
+<script>
 // عرض إعلان Adsun تلقائياً عند دخول التطبيق
 async function showStartupAd() {
   if (window.__stickerDropStartupAdShown) return;
@@ -381,6 +382,7 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", showStartupAd, { once: true });
 } else {
   showStartupAd();
+</script>
 }
 
 </body>
