@@ -244,6 +244,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 </nav>
 <div class="toast" id="toast"></div>
 
+<script src="https://api.adsun.io/sdk.js"></script>
 <script>
 const tg = window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
@@ -293,8 +294,20 @@ function toggleFav(id){
  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
  localStorage.setItem("sd_favs",JSON.stringify(favorites));render();
 }
-function openPack(id){
+async function openPack(id){
  const p=packs.find(x=>x.id===id);
+ if(!p) return;
+
+ try {
+   if(!window.Adsun || typeof window.Adsun.init !== "function"){
+     throw new Error("Adsun SDK غير متاح");
+   }
+   const adController = window.Adsun.init({blockId:"50370"});
+   await adController.show();
+ } catch(error) {
+   console.warn("Adsun:", error);
+ }
+
  toast("سيتم ربط حزمة "+p.name+" برابط تيليجرام قريباً");
 }
 function showPage(page){
