@@ -305,59 +305,10 @@ const packTelegramLinks = {
   6: ""
 };
 
-async function openPack(id) {
+function openPack(id) {
   const p = packs.find(x => x.id === id);
   if (!p) return;
-
-  try {
-    if (!window.Adsun) {
-      throw new Error("Adsun SDK لم يتم تحميله");
-    }
-
-    let controller = window.__stickerDropAdController;
-
-    if (!controller) {
-      controller = window.Adsun.init({
-        blockId: "50370",
-        debug: true,
-        debugConsole: true,
-        debugBannerType: "FullscreenMedia"
-      });
-
-      window.__stickerDropAdController = controller;
-
-      controller.addEventListener("onStart", () => {
-        console.log("Adsun: بدأ عرض الإعلان");
-      });
-
-      controller.addEventListener("onBannerNotFound", () => {
-        console.warn("Adsun: لا يوجد إعلان متاح");
-      });
-
-      controller.addEventListener("onError", error => {
-        console.error("Adsun Error:", error);
-      });
-    }
-
-    const result = await controller.show();
-    console.log("Adsun Result:", result);
-
-  } catch (error) {
-    console.error("Adsun Failed:", error);
-    console.error("سبب الفشل:", error.description || error.message);
-  }
-
-  const url = packTelegramLinks[id];
-
-  if (url) {
-    if (window.Telegram?.WebApp?.openTelegramLink) {
-      window.Telegram.WebApp.openTelegramLink(url);
-    } else {
-      window.location.href = url;
-    }
-  } else {
-    toast("حزمة " + p.name + " قيد التجهيز وستتوفر قريباً ❤️");
-  }
+  toast("سيتم ربط حزمة " + p.name + " برابط تيليجرام قريباً");
 }
 
 function showPage(page){
@@ -377,5 +328,60 @@ document.getElementById("packSearch").addEventListener("input",render);
 document.getElementById("menuBtn").addEventListener("click",()=>toast("أهلاً بك في Sticker Drop"));
 render();
 </script>
+
+// عرض إعلان Adsun تلقائياً عند دخول التطبيق
+async function showStartupAd() {
+  if (window.__stickerDropStartupAdShown) return;
+  window.__stickerDropStartupAdShown = true;
+
+  try {
+    // انتظار تحميل مكتبة Adsun
+    for (let i = 0; i < 10 && !window.Adsun; i++) {
+      await new Promise(resolve => setTimeout(resolve, 500));
+    }
+
+    if (!window.Adsun) {
+      console.warn("Adsun SDK لم يتم تحميله");
+      return;
+    }
+
+    let controller = window.__stickerDropAdController;
+
+    if (!controller) {
+      controller = window.Adsun.init({
+        blockId: "50370",
+        debug: true,
+        debugConsole: true,
+        debugBannerType: "FullscreenMedia"
+      });
+
+      window.__stickerDropAdController = controller;
+
+      controller.addEventListener("onStart", () =>
+        console.log("Adsun: بدأ عرض الإعلان")
+      );
+
+      controller.addEventListener("onBannerNotFound", () =>
+        console.warn("Adsun: لا يوجد إعلان متاح")
+      );
+
+      controller.addEventListener("onError", error =>
+        console.error("Adsun Error:", error)
+      );
+    }
+
+    await controller.show();
+
+  } catch (error) {
+    console.error("Adsun Startup Error:", error);
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", showStartupAd, { once: true });
+} else {
+  showStartupAd();
+}
+
 </body>
 </html>
