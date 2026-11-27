@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d20">
+<title>Sticker Drop</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+  --bg:#070d20;
+  --panel:#111c38;
+  --panel2:#18274a;
+  --cyan:#16d9ed;
+  --blue:#168bff;
+  --purple:#9255ff;
+  --text:#f5f7ff;
+  --muted:#9eaccb;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 15% 0%,#14295a 0,transparent 35%),
+ radial-gradient(ellipse at 100% 35%,#21134c 0,transparent 30%),
+ var(--bg);
+ color:var(--text);
+ font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+ min-height:100vh;padding-bottom:105px;
+}
+button{font:inherit;cursor:pointer}
+.app{max-width:520px;margin:auto;padding:18px 16px 25px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+ width:48px;height:48px;border-radius:16px;
+ display:grid;place-items:center;font-size:27px;
+ background:linear-gradient(140deg,#1766b9,#713dca);
+ box-shadow:0 5px 25px #168bff55;
+}
+.brand h1{font-size:21px;margin:0;font-weight:900;letter-spacing:-.5px}
+.brand h1 span{color:var(--cyan)}
+.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.menu{
+ border:1px solid #ffffff20;background:#ffffff0b;
+ color:white;border-radius:14px;width:43px;height:43px;font-size:22px
+}
+.hero{
+ position:relative;overflow:hidden;padding:23px 20px;
+ min-height:190px;border-radius:25px;
+ background:linear-gradient(120deg,#142c70,#34206e 65%,#075b91);
+ border:1px solid #8a91ff55;
+ box-shadow:0 12px 35px #142b8055;
+}
+.hero:before{
+ content:"";position:absolute;width:190px;height:190px;
+ border-radius:50%;background:#16d9ed25;filter:blur(28px);
+ left:-50px;top:0;
+}
+.hero-content{position:relative;z-index:1;max-width:75%}
+.hero .tag{font-size:11px;color:#a9f5ff;background:#ffffff16;
+ display:inline-block;padding:6px 10px;border-radius:30px}
+.hero h2{font-size:25px;line-height:1.5;margin:12px 0 5px;font-weight:900}
+.hero p{font-size:12px;color:#d5ddff;line-height:1.8;margin:0 0 15px}
+.hero button{
+ border:0;border-radius:13px;padding:11px 20px;
+ color:#061326;font-weight:900;
+ background:linear-gradient(110deg,#26e4e5,#4ba5ff);
+ box-shadow:0 5px 18px #16d9ed55;
+}
+.hero-art{position:absolute;left:12px;bottom:17px;font-size:75px;
+ filter:drop-shadow(0 8px 13px #0008);transform:rotate(-9deg)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 13px}
+.section-head h3{margin:0;font-size:17px;font-weight:850}
+.section-head button{border:0;background:none;color:var(--cyan);font-size:12px}
+.search{
+ display:flex;gap:10px;align-items:center;margin-top:20px;
+ background:#ffffff0c;border:1px solid #ffffff18;
+ border-radius:15px;padding:0 14px;height:49px;
+}
+.search span{font-size:18px;color:var(--muted)}
+.search input{width:100%;background:none;border:0;outline:0;color:white;font-size:14px}
+.search input::placeholder{color:#8492b2}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.category{
+ flex:0 0 auto;min-width:75px;padding:12px 10px;
+ border-radius:17px;border:1px solid #ffffff13;
+ background:linear-gradient(145deg,#17274b,#101a34);
+ color:#dce6ff;text-align:center;font-size:12px;
+}
+.category .emoji{font-size:26px;display:block;margin-bottom:7px}
+.category.active{border-color:var(--cyan);background:#123d59;box-shadow:0 0 18px #16d9ed22}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.pack{
+ min-width:0;overflow:hidden;border-radius:21px;
+ background:linear-gradient(155deg,#19294e,#101a35);
+ border:1px solid #ffffff18;position:relative;
+ box-shadow:0 8px 22px #0003;
+}
+.pack-art{
+ height:130px;display:grid;place-items:center;font-size:65px;
+ background:radial-gradient(circle,#314d91,#17264a 68%,#111b35);
+}
+.pack-info{padding:12px}
+.pack-info h4{font-size:14px;margin:0 0 5px}
+.pack-info p{font-size:11px;color:var(--muted);margin:0 0 11px}
+.pack-actions{display:flex;gap:7px}
+.download{
+ flex:1;border:0;border-radius:11px;padding:9px 5px;
+ background:linear-gradient(110deg,#087ff5,#10c6e4);
+ color:white;font-size:12px;font-weight:800;
+}
+.favorite{
+ width:38px;border:1px solid #ffffff20;border-radius:11px;
+ background:#ffffff0b;color:#fff;font-size:18px;
+}
+.favorite.on{color:#ff65a7;border-color:#ff65a755}
+.ad-box{
+ margin-top:23px;padding:17px;border-radius:18px;
+ border:1px solid #20c9e955;
+ background:linear-gradient(110deg,#102b48,#171c43);
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.ad-box strong{font-size:14px}
+.ad-box p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.ad-symbol{font-size:30px}
+.page{display:none}
+.page.active{display:block}
+.empty{
+ text-align:center;padding:48px 15px;color:var(--muted);
+ background:#ffffff08;border-radius:20px;margin-top:15px;
+}
+.empty b{display:block;font-size:43px;margin-bottom:10px}
+.profile{
+ text-align:center;padding:30px 20px;border-radius:23px;
+ background:linear-gradient(145deg,#182b52,#171b3c);
+ border:1px solid #ffffff16;margin-top:18px;
+}
+.profile .avatar{font-size:55px}
+.profile h2{margin:10px 0 5px}
+.profile p{color:var(--muted);font-size:13px}
+.bottom-nav{
+ position:fixed;z-index:10;bottom:0;left:0;right:0;
+ padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+ background:#0b1229ed;backdrop-filter:blur(20px);
+ border-top:1px solid #ffffff17;
+ display:flex;justify-content:space-around;
+ max-width:520px;margin:auto;
+}
+.nav-btn{
+ border:0;background:none;color:#8291b5;
+ display:flex;flex-direction:column;align-items:center;
+ gap:4px;min-width:65px;padding:7px 12px;border-radius:16px;
+ font-size:10px;font-weight:700;
+}
+.nav-btn .ico{font-size:21px}
+.nav-btn.active{
+ color:var(--cyan);background:#0e607444;
+ box-shadow:inset 0 0 15px #16d9ed18;
+}
+.toast{
+ position:fixed;z-index:30;bottom:100px;left:50%;
+ transform:translate(-50%,20px);opacity:0;pointer-events:none;
+ background:#1a2b4c;border:1px solid #16d9ed55;
+ padding:12px 18px;border-radius:13px;font-size:12px;
+ transition:.25s;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:430px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+ <div class="brand">
+  <div class="logo">🎁</div>
+  <div><h1>Sticker <span>Drop</span></h1><small>اكتشف عالم الملصقات</small></div>
+ </div>
+ <button class="menu" id="menuBtn" aria-label="القائمة">☰</button>
+</header>
+
+<section id="homePage" class="page active">
+ <div class="hero">
+  <div class="hero-content">
+   <span class="tag">✨ عالم من المرح</span>
+   <h2>اجعل محادثاتك<br>أكثر تميزاً!</h2>
+   <p>اكتشف ملصقات رائعة وشارك أجمل اللحظات مع أصدقائك.</p>
+   <button onclick="showPage('packs')">اكتشف الآن ←</button>
+  </div>
+  <div class="hero-art">😎</div>
+ </div>
+
+ <div class="search">
+  <span>⌕</span>
+  <input id="searchInput" placeholder="ابحث عن ملصق أو حزمة..." autocomplete="off">
+ </div>
+
+ <div class="section-head"><h3>⭐ الأقسام الرئيسية</h3><button onclick="showPage('packs')">عرض الكل ←</button></div>
+ <div class="categories" id="categories">
+  <button class="category active" data-cat="all"><span class="emoji">🔥</span>الأكثر شعبية</button>
+  <button class="category" data-cat="fun"><span class="emoji">😹</span>مضحكة</button>
+  <button class="category" data-cat="love"><span class="emoji">🥰</span>رومانسية</button>
+  <button class="category" data-cat="animals"><span class="emoji">🐱</span>حيوانات</button>
+  <button class="category" data-cat="games"><span class="emoji">🎮</span>ألعاب</button>
+  <button class="category" data-cat="sport"><span class="emoji">⚽</span>رياضة</button>
+ </div>
+
+ <div class="section-head"><h3>🏆 أشهر الحزم</h3><button onclick="showPage('packs')">عرض الكل ←</button></div>
+ <div class="packs" id="homePacks"></div>
+
+ <div class="ad-box">
+  <div><strong>إعلان ممول</strong><p>مساحة إعلانية مخصصة لشبكة TADS</p></div>
+  <div class="ad-symbol">✨</div>
+ </div>
+</section>
+
+<section id="packsPage" class="page">
+ <div class="section-head"><h3>🎁 جميع الحزم</h3></div>
+ <div class="search"><span>⌕</span><input id="packSearch" placeholder="ابحث عن حزمة..."></div>
+ <div class="packs" id="allPacks" style="margin-top:16px"></div>
+</section>
+
+<section id="favoritesPage" class="page">
+ <div class="section-head"><h3>💜 المفضلة</h3></div>
+ <div class="packs" id="favoritePacks"></div>
+ <div class="empty" id="emptyFavorites"><b>💜</b>لم تضف أي حزم إلى المفضلة بعد</div>
+</section>
+
+<section id="profilePage" class="page">
+ <div class="profile">
+  <div class="avatar">🎁</div>
+  <h2>Sticker Drop</h2>
+  <p>مساحتك لاكتشاف أجمل ملصقات تيليجرام.</p>
+  <p>استمتع بتجربة بسيطة وسريعة 💙</p>
+ </div>
+</section>
+</main>
+
+<nav class="bottom-nav">
+ <button class="nav-btn active" data-page="home"><span class="ico">⌂</span>الرئيسية</button>
+ <button class="nav-btn" data-page="packs"><span class="ico">▦</span>الحزم</button>
+ <button class="nav-btn" data-page="favorites"><span class="ico">♥</span>المفضلة</button>
+ <button class="nav-btn" data-page="profile"><span class="ico">♙</span>حسابي</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+const packs = [
+ {id:1,name:"قطط لطيفة",emoji:"🐱",desc:"ملصقات قطط مرحة",cat:"animals"},
+ {id:2,name:"بطة رهيبة",emoji:"🐤",desc:"تعبيرات مضحكة ومميزة",cat:"fun"},
+ {id:3,name:"باندا كيوت",emoji:"🐼",desc:"لحظات لطيفة ومضحكة",cat:"animals"},
+ {id:4,name:"قلوب ومشاعر",emoji:"💖",desc:"عبّر عن مشاعرك",cat:"love"},
+ {id:5,name:"أبطال الألعاب",emoji:"🎮",desc:"ملصقات لعشاق الألعاب",cat:"games"},
+ {id:6,name:"عالم الرياضة",emoji:"⚽",desc:"حماس وتشجيع",cat:"sport"}
+];
+let favorites = JSON.parse(localStorage.getItem("sd_favs")||"[]");
+let activeCategory = "all";
+
+function toast(msg){
+ const el=document.getElementById("toast");
+ el.textContent=msg;el.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+}
+function card(p){
+ const isFav=favorites.includes(p.id);
+ return `<article class="pack">
+ <div class="pack-art">${p.emoji}</div>
+ <div class="pack-info"><h4>${p.name}</h4><p>${p.desc}</p>
+ <div class="pack-actions">
+ <button class="download" onclick="openPack(${p.id})">عرض الحزمة ↗</button>
+ <button class="favorite ${isFav?'on':''}" onclick="toggleFav(${p.id})">${isFav?'♥':'♡'}</button>
+ </div></div></article>`;
+}
+function render(){
+ const query=(document.getElementById("searchInput")?.value||"").trim();
+ const packQuery=(document.getElementById("packSearch")?.value||"").trim();
+ const filtered=packs.filter(p=>{
+  const catOK=activeCategory==="all"||p.cat===activeCategory;
+  const q=(query||packQuery).toLowerCase();
+  return catOK&&(!q||p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q));
+ });
+ document.getElementById("homePacks").innerHTML=filtered.slice(0,4).map(card).join("");
+ document.getElementById("allPacks").innerHTML=filtered.map(card).join("");
+ const favs=packs.filter(p=>favorites.includes(p.id));
+ document.getElementById("favoritePacks").innerHTML=favs.map(card).join("");
+ document.getElementById("emptyFavorites").style.display=favs.length?"none":"block";
+}
+function toggleFav(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem("sd_favs",JSON.stringify(favorites));render();
+}
+function openPack(id){
+ const p=packs.find(x=>x.id===id);
+ toast("سيتم ربط حزمة "+p.name+" برابط تيليجرام قريباً");
+}
+function showPage(page){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(page+"Page").classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{
+ activeCategory=b.dataset.cat;
+ document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));
+ render();
+}));
+document.getElementById("searchInput").addEventListener("input",render);
+document.getElementById("packSearch").addEventListener("input",render);
+document.getElementById("menuBtn").addEventListener("click",()=>toast("أهلاً بك في Sticker Drop"));
+render();
+</script>
+</body>
+</html>
