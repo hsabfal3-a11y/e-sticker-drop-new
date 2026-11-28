@@ -294,7 +294,6 @@ function toggleFav(id){
  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
  localStorage.setItem("sd_favs",JSON.stringify(favorites));render();
 }
-async
 // روابط حزم تيليجرام: نضيف الروابط الحقيقية بعد نشر الحزم عبر @Stickers
 const packTelegramLinks = {
   1: "",
@@ -330,14 +329,15 @@ render();
 </script>
 
 <script>
-// عرض إعلان Adsun تلقائياً عند دخول التطبيق
+let AdController = null;
+let adsunStarted = false;
+
 async function showStartupAd() {
-  if (window.__stickerDropStartupAdShown) return;
-  window.__stickerDropStartupAdShown = true;
+  if (adsunStarted) return;
+  adsunStarted = true;
 
   try {
-    // انتظار تحميل مكتبة Adsun
-    for (let i = 0; i < 10 && !window.Adsun; i++) {
+    for (let i = 0; i < 20 && !window.Adsun; i++) {
       await new Promise(resolve => setTimeout(resolve, 500));
     }
 
@@ -346,33 +346,28 @@ async function showStartupAd() {
       return;
     }
 
-    let controller = window.__stickerDropAdController;
+    AdController = window.Adsun.init({
+      blockId: "50370",
+      debug: false,
+      debugConsole: true
+    });
 
-    if (!controller) {
-      controller = window.Adsun.init({
-        blockId: "50370",
-        debug: false
+    [
+      "onStart", "onSkip", "onReward", "onComplete",
+      "onProgress", "onShowNextBanner", "onBannerNotFound",
+      "onNonStopShow", "onTooLongSession", "onNotSuitable",
+      "onError"
+    ].forEach(name => {
+      AdController.addEventListener(name, data => {
+        console.log("Adsun:", name, data);
       });
+    });
 
-      window.__stickerDropAdController = controller;
-
-      controller.addEventListener("onStart", () =>
-        console.log("Adsun: بدأ عرض الإعلان")
-      );
-
-      controller.addEventListener("onBannerNotFound", () =>
-        console.warn("Adsun: لا يوجد إعلان متاح")
-      );
-
-      controller.addEventListener("onError", error =>
-        console.error("Adsun Error:", error)
-      );
-    }
-
-    await controller.show();
+    const result = await AdController.show();
+    console.log("Adsun result:", result);
 
   } catch (error) {
-    console.error("Adsun Startup Error:", error);
+    console.warn("Adsun error:", error);
   }
 }
 
