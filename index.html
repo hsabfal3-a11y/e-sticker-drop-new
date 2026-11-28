@@ -351,9 +351,7 @@ async function showStartupAd() {
     if (!controller) {
       controller = window.Adsun.init({
         blockId: "50370",
-        debug: true,
-        debugConsole: true,
-        debugBannerType: "FullscreenMedia"
+        debug: false
       });
 
       window.__stickerDropAdController = controller;
