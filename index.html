@@ -249,20 +249,72 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 const tg = window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
 
-const packs = [
- {id:1,name:"قطط لطيفة",emoji:"🐱",desc:"قطط كيوت ومشاكسات",cat:"animals",items:["🐱","😺","😸","😹","😻","😼","😽","🙀","😿","😾","🐈","🐈‍⬛"]},
- {id:2,name:"بطات مرحة",emoji:"🐤",desc:"بطات مضحكة ومواقف لطيفة",cat:"fun",items:["🐤","🐥","🐣","🦆","🪿","🐧","😆","😂","🤣","🥰","🤪","😜"]},
- {id:3,name:"باندا كيوت",emoji:"🐼",desc:"عالم الباندا والحيوانات",cat:"animals",items:["🐼","🐻","🐻‍❄️","🐨","🐵","🙈","🙉","🙊","🦊","🐰","🐹","🐸"]},
- {id:4,name:"قلوب ومشاعر",emoji:"💖",desc:"حب ومشاعر وتعبيرات",cat:"love",items:["❤️","🧡","💛","💚","💙","💜","🖤","🤍","💖","💗","💓","💕"]},
- {id:5,name:"أبطال الألعاب",emoji:"🎮",desc:"ألعاب وحماس وتحديات",cat:"games",items:["🎮","🕹️","👾","🎯","🏆","🥇","⚔️","🛡️","💣","🚀","🔥","💎"]},
- {id:6,name:"عالم الرياضة",emoji:"⚽",desc:"رياضة ولياقة وانتصارات",cat:"sport",items:["⚽","🏀","🏈","⚾","🎾","🏐","🏉","🥊","🥋","🏓","🏆","🏅"]},
- {id:7,name:"طعام لذيذ",emoji:"🍕",desc:"أكلات وحلويات شهية",cat:"food",items:["🍕","🍔","🍟","🌭","🍿","🍩","🍪","🎂","🍰","🍫","🍓","🍉"]},
- {id:8,name:"حيوانات الغابة",emoji:"🦁",desc:"حيوانات برية رائعة",cat:"animals",items:["🦁","🐯","🐵","🦒","🐘","🦓","🦍","🐆","🐊","🐍","🦛","🦏"]},
- {id:9,name:"ضحك ومقالب",emoji:"😂",desc:"ضحك ومزاح وردود مضحكة",cat:"fun",items:["😂","🤣","😹","😜","🤪","😝","😛","🤡","👻","💩","🙃","🤭"]},
- {id:10,name:"ورود وطبيعة",emoji:"🌸",desc:"زهور وألوان وجمال",cat:"nature",items:["🌸","🌺","🌹","🌷","🌻","🌼","🪷","💐","🍀","🌿","🌴","🌈"]},
- {id:11,name:"سيارات وسرعة",emoji:"🏎️",desc:"سيارات وسباقات وسرعة",cat:"fun",items:["🚗","🚕","🚙","🏎️","🚓","🚑","🚒","🚚","🚜","🏍️","🚀","✈️"]},
- {id:12,name:"رموز ونجوم",emoji:"🌟",desc:"نجوم وسحر ولمعان",cat:"fun",items:["⭐","🌟","✨","💫","⚡","☀️","🌙","☁️","❄️","🔥","💥","🎉"]}
-];
+
+let packs = [];
+
+const telegramLinks = {
+ "sexygirlssssss":"https://t.me/addstickers/sexygirlssssss",
+ "ws_EWH5E_by_StickersSNL_bot":"https://t.me/addstickers/ws_EWH5E_by_StickersSNL_bot",
+ "ws_NR2JN_by_SLN_Stk_bot":"https://t.me/addstickers/ws_NR2JN_by_SLN_Stk_bot",
+ "ws_AJZ4Q_by_Stickers_SoyLaNet_bot":"https://t.me/addstickers/ws_AJZ4Q_by_Stickers_SoyLaNet_bot",
+ "ws_PVZ9H_by_SoylanetFun_bot":"https://t.me/addstickers/ws_PVZ9H_by_SoylanetFun_bot",
+ "ws_LQBDA_by_SLNstick_bot":"https://t.me/addstickers/ws_LQBDA_by_SLNstick_bot",
+ "ws_WLB5V_by_SoylanetSTK_bot":"https://t.me/addstickers/ws_WLB5V_by_SoylanetSTK_bot",
+ "ws_CE8KT_by_SLN_Stk_bot":"https://t.me/addstickers/ws_CE8KT_by_SLN_Stk_bot",
+ "ws_56S3A_by_SoylanetSTK_bot":"https://t.me/addstickers/ws_56S3A_by_SoylanetSTK_bot"
+};
+
+const packIds = {
+ "sexygirlssssss":3,
+ "ws_EWH5E_by_StickersSNL_bot":4,
+ "ws_NR2JN_by_SLN_Stk_bot":5,
+ "ws_AJZ4Q_by_Stickers_SoyLaNet_bot":6,
+ "ws_PVZ9H_by_SoylanetFun_bot":7,
+ "ws_LQBDA_by_SLNstick_bot":8,
+ "ws_WLB5V_by_SoylanetSTK_bot":10,
+ "ws_CE8KT_by_SLN_Stk_bot":11,
+ "ws_56S3A_by_SoylanetSTK_bot":12
+};
+
+async function loadPacks(){
+ try {
+  const response = await fetch("stickers/manifest.json");
+  if(!response.ok) throw new Error("Manifest unavailable");
+
+  const data = await response.json();
+
+  packs = data
+   .filter(p => p.stickers && p.stickers.length && packIds[p.set_name])
+   .map(p => ({
+    id:packIds[p.set_name],
+    name:p.name,
+    emoji:p.stickers[0]?.emoji || "🎁",
+    desc:"Telegram Sticker Collection",
+    cat:"fun",
+    count:p.stickers.length,
+    telegramUrl:telegramLinks[p.set_name],
+    items:p.stickers
+   }));
+
+  render();
+ } catch(error) {
+  console.error("Sticker loading error:",error);
+  toast("تعذر تحميل الملصقات. تحقق من ملفات الموقع");
+ }
+}
+
+function stickerHTML(s){
+ const src = "stickers/assets/" + encodeURI(s.file);
+
+ if(s.is_video){
+  return `<video src="${src}" autoplay muted loop playsinline preload="none"
+   style="width:100%;height:100%;object-fit:contain"></video>`;
+ }
+
+ return `<img src="${src}" loading="lazy" alt="Sticker"
+  style="width:100%;height:100%;object-fit:contain">`;
+}
+
 let favorites = JSON.parse(localStorage.getItem("sd_favs")||"[]");
 let activeCategory = "all";
 
@@ -272,19 +324,26 @@ function toast(msg){
  clearTimeout(window.toastTimer);
  window.toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
 }
+
 function card(p){
  const isFav=favorites.includes(p.id);
- const preview=p.items.slice(0,5).join(" ");
+ const preview=p.items.slice(0,4).map(s =>
+  `<div style="height:65px;display:flex;align-items:center;justify-content:center;overflow:hidden">${stickerHTML(s)}</div>`
+ ).join("");
+
  return `<article class="pack">
  <div class="pack-art">${p.emoji}</div>
- <div class="pack-info"><h4>${p.name}</h4><p>${p.desc}</p>
- <div style="font-size:22px;letter-spacing:3px;margin:8px 0">${preview}</div>
- <small>🎁 ${p.items.length} إيموجي</small>
+ <div class="pack-info">
+ <h4>${p.name}</h4>
+ <p>${p.desc}</p>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0">${preview}</div>
+ <small>🎁 ${p.items.length} Stickers</small>
  <div class="pack-actions">
- <button class="download" onclick="openPack(${p.id})">عرض الحزمة ↗</button>
+ <button class="download" onclick="openPack(${p.id})">View Collection ↗</button>
  <button class="favorite ${isFav?'on':''}" onclick="toggleFav(${p.id})">${isFav?'♥':'♡'}</button>
  </div></div></article>`;
 }
+
 function render(){
  const query=(document.getElementById("searchInput")?.value||"").trim();
  const packQuery=(document.getElementById("packSearch")?.value||"").trim();
@@ -304,7 +363,8 @@ function toggleFav(id){
  localStorage.setItem("sd_favs",JSON.stringify(favorites));render();
 }
 // روابط حزم تيليجرام: نضيف الروابط الحقيقية بعد نشر الحزم عبر @Stickers
-const packTelegramLinks = Object.fromEntries(packs.map(p => [p.id, ""]));
+const packTelegramLinks = Object.fromEntries(packs.map(p => [p.id, p.telegramUrl]));
+
 
 async function openPack(id) {
  const p = packs.find(x => x.id === id);
@@ -316,23 +376,33 @@ async function openPack(id) {
  if (!modal) {
   modal = document.createElement("div");
   modal.id = "packModal";
-  modal.style.cssText = "position:fixed;inset:0;z-index:9999;background:#0009;display:flex;align-items:center;justify-content:center;padding:18px";
+  modal.style.cssText = "position:fixed;inset:0;z-index:9999;background:#000b;display:flex;align-items:center;justify-content:center;padding:12px";
   document.body.appendChild(modal);
  }
 
- modal.innerHTML = `<div style="background:var(--card,#fff);color:var(--text,#222);width:100%;max-width:440px;max-height:85vh;overflow:auto;border-radius:22px;padding:20px;text-align:center">
- <button onclick="closePackModal()" style="float:left;border:0;background:transparent;font-size:25px">✕</button>
- <div style="font-size:55px;margin:12px">${p.emoji}</div>
- <h2>${p.name}</h2><p>${p.desc}</p>
- <p>🎁 ${p.items.length} إيموجي في هذه الحزمة</p>
- <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0">
- ${p.items.map(e => `<div style="background:#8881;border-radius:14px;padding:12px;font-size:32px">${e}</div>`).join("")}
+ const stickers = p.items.map(s =>
+  `<div style="background:#8881;border-radius:13px;padding:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden">${stickerHTML(s)}</div>`
+ ).join("");
+
+ modal.innerHTML = `
+ <div style="background:var(--card,#fff);color:var(--text,#222);width:100%;max-width:460px;max-height:90vh;overflow:auto;border-radius:22px;padding:17px;text-align:center">
+ <button onclick="closePackModal()" style="float:left;border:0;background:transparent;font-size:25px;color:inherit">✕</button>
+ <div style="font-size:45px;margin:12px">${p.emoji}</div>
+ <h2>${p.name}</h2>
+ <p>${p.desc}</p>
+ <p>🎁 ${p.items.length} Stickers</p>
+ <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0">
+ ${stickers}
  </div>
- <button onclick="toggleFav(${p.id});this.textContent=favorites.includes(${p.id})?'♥ تمت الإضافة':'♡ أضف إلى المفضلة'" style="padding:12px 18px;border:0;border-radius:12px;background:#e94b91;color:white;font-weight:bold">♥ أضف إلى المفضلة</button>
- <p style="margin-top:14px;font-size:13px">📌 هذه معاينة الإيموجيات. روابط الملصقات الفعلية تُضاف بعد نشرها على تيليجرام.</p>
+ <button onclick="toggleFav(${p.id});this.textContent=favorites.includes(${p.id})?'♥ Added to Favorites':'♡ Add to Favorites'"
+ style="padding:12px 18px;border:0;border-radius:12px;background:#e94b91;color:white;font-weight:bold;margin:5px">♡ Add to Favorites</button>
+ <a href="${p.telegramUrl}" target="_blank" rel="noopener"
+ style="display:block;padding:13px;border-radius:12px;background:#229ED9;color:white;text-decoration:none;font-weight:bold;margin-top:8px">Add Stickers on Telegram ↗</a>
  </div>`;
+
  modal.style.display = "flex";
 }
+
 function closePackModal(){
  const m=document.getElementById("packModal");
  if(m)m.style.display="none";
@@ -378,7 +448,7 @@ const menuStyle=document.createElement("style");
 menuStyle.textContent=".menu-link{display:block;width:100%;text-align:right;padding:15px;margin:8px 0;border:0;border-radius:12px;background:#8881;color:inherit;font-size:16px;font-weight:bold}";
 document.head.appendChild(menuStyle);
 document.getElementById("menuBtn").addEventListener("click",openMenu);
-render();
+loadPacks();
 </script>
 
 

@@ -1,0 +1,1315 @@
+[
+  {
+    "name": "Anime Collection",
+    "set_name": "ws_5SYAS_by_SoylanetAI_bot",
+    "error": "HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=120)",
+    "stickers": []
+  },
+  {
+    "name": "Girls Collection",
+    "set_name": "ws_9Q78G_by_Stickers_SoyLaNet_bot",
+    "error": "HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot9122919561:AAGNs6uRc9io49NVg1RV6Om3C-hUVOMLwtI/getStickerSet?name=ws_9Q78G_by_Stickers_SoyLaNet_bot (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1085)')))",
+    "stickers": []
+  },
+  {
+    "name": "Girls GIFs",
+    "set_name": "sexygirlssssss",
+    "count": 17,
+    "stickers": [
+      {
+        "file": "sexygirlssssss/001.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/002.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/003.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/004.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/005.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/006.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/007.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/008.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/009.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/010.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/011.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/012.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/013.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/014.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/015.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/016.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      },
+      {
+        "file": "sexygirlssssss/017.webp",
+        "format": null,
+        "is_animated": false,
+        "is_video": false,
+        "emoji": "🥵"
+      }
+    ]
+  },
+  {
+    "name": "GIF Collection 1",
+    "set_name": "ws_EWH5E_by_StickersSNL_bot",
+    "count": 20,
+    "stickers": [
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/001.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/002.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/003.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/004.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/005.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/006.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/007.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/008.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/009.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/010.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/011.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/012.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/013.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/014.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/015.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/016.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/017.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/018.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/019.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_EWH5E_by_StickersSNL_bot/020.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      }
+    ]
+  },
+  {
+    "name": "Collection NR2JN",
+    "set_name": "ws_NR2JN_by_SLN_Stk_bot",
+    "count": 20,
+    "stickers": [
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/001.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/002.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/003.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/004.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/005.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/006.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/007.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/008.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/009.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/010.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/011.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/012.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/013.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/014.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/015.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/016.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/017.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/018.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/019.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_NR2JN_by_SLN_Stk_bot/020.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      }
+    ]
+  },
+  {
+    "name": "Collection AJZ4Q",
+    "set_name": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot",
+    "count": 20,
+    "stickers": [
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/001.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/002.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/003.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/004.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/005.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/006.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/007.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/008.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/009.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/010.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/011.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/012.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/013.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/014.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/015.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/016.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/017.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/018.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/019.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_AJZ4Q_by_Stickers_SoyLaNet_bot/020.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      }
+    ]
+  },
+  {
+    "name": "Collection PVZ9H",
+    "set_name": "ws_PVZ9H_by_SoylanetFun_bot",
+    "count": 20,
+    "stickers": [
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/001.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/002.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/003.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/004.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/005.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/006.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/007.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/008.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/009.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/010.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/011.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/012.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/013.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/014.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/015.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/016.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/017.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/018.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/019.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_PVZ9H_by_SoylanetFun_bot/020.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      }
+    ]
+  },
+  {
+    "name": "Arina GIF",
+    "set_name": "ws_LQBDA_by_SLNstick_bot",
+    "count": 19,
+    "stickers": [
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/001.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/002.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/003.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/004.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/005.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/006.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/007.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/008.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/009.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/010.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/011.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/012.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/013.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/014.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/015.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/016.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/017.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/018.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_LQBDA_by_SLNstick_bot/019.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      }
+    ]
+  },
+  {
+    "name": "GIF Collection 2",
+    "set_name": "porngifss_by_fstikbot",
+    "error": "HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=120)",
+    "stickers": []
+  },
+  {
+    "name": "GIF Collection 3",
+    "set_name": "ws_WLB5V_by_SoylanetSTK_bot",
+    "count": 20,
+    "stickers": [
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/001.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/002.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/003.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/004.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/005.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/006.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/007.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/008.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/009.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/010.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/011.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/012.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/013.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/014.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/015.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/016.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/017.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/018.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/019.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_WLB5V_by_SoylanetSTK_bot/020.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      }
+    ]
+  },
+  {
+    "name": "GIF Collection 4",
+    "set_name": "ws_CE8KT_by_SLN_Stk_bot",
+    "count": 20,
+    "stickers": [
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/001.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/002.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/003.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/004.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/005.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/006.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/007.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/008.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/009.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/010.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/011.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/012.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/013.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/014.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/015.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/016.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/017.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/018.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/019.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_CE8KT_by_SLN_Stk_bot/020.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      }
+    ]
+  },
+  {
+    "name": "GIF Collection 5",
+    "set_name": "ws_56S3A_by_SoylanetSTK_bot",
+    "count": 20,
+    "stickers": [
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/001.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/002.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/003.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/004.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/005.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/006.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/007.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/008.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/009.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/010.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/011.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/012.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/013.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/014.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/015.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/016.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/017.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/018.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/019.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      },
+      {
+        "file": "ws_56S3A_by_SoylanetSTK_bot/020.webm",
+        "format": null,
+        "is_animated": false,
+        "is_video": true,
+        "emoji": "😀"
+      }
+    ]
+  }
+]
