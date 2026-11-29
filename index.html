@@ -244,7 +244,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 </nav>
 <div class="toast" id="toast"></div>
 
-<script src="https://api.adsun.io/sdk.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <script>
 const tg = window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
@@ -306,28 +306,32 @@ function toggleFav(id){
 // روابط حزم تيليجرام: نضيف الروابط الحقيقية بعد نشر الحزم عبر @Stickers
 const packTelegramLinks = Object.fromEntries(packs.map(p => [p.id, ""]));
 
-function openPack(id) {
- const p=packs.find(x=>x.id===id);
- if(!p) return;
- let modal=document.getElementById("packModal");
- if(!modal){
-  modal=document.createElement("div");
-  modal.id="packModal";
-  modal.style.cssText="position:fixed;inset:0;z-index:9999;background:#0009;display:flex;align-items:center;justify-content:center;padding:18px";
+async function openPack(id) {
+ const p = packs.find(x => x.id === id);
+ if (!p) return;
+
+ await showPackAd();
+
+ let modal = document.getElementById("packModal");
+ if (!modal) {
+  modal = document.createElement("div");
+  modal.id = "packModal";
+  modal.style.cssText = "position:fixed;inset:0;z-index:9999;background:#0009;display:flex;align-items:center;justify-content:center;padding:18px";
   document.body.appendChild(modal);
  }
- modal.innerHTML=`<div style="background:var(--card,#fff);color:var(--text,#222);width:100%;max-width:440px;max-height:85vh;overflow:auto;border-radius:22px;padding:20px;text-align:center">
+
+ modal.innerHTML = `<div style="background:var(--card,#fff);color:var(--text,#222);width:100%;max-width:440px;max-height:85vh;overflow:auto;border-radius:22px;padding:20px;text-align:center">
  <button onclick="closePackModal()" style="float:left;border:0;background:transparent;font-size:25px">✕</button>
  <div style="font-size:55px;margin:12px">${p.emoji}</div>
  <h2>${p.name}</h2><p>${p.desc}</p>
  <p>🎁 ${p.items.length} إيموجي في هذه الحزمة</p>
  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0">
- ${p.items.map(e=>`<div style="background:#8881;border-radius:14px;padding:12px;font-size:32px">${e}</div>`).join("")}
+ ${p.items.map(e => `<div style="background:#8881;border-radius:14px;padding:12px;font-size:32px">${e}</div>`).join("")}
  </div>
- <button onclick="toggleFav(${p.id});openPack(${p.id})" style="padding:12px 18px;border:0;border-radius:12px;background:#e94b91;color:white;font-weight:bold">♥ أضف إلى المفضلة</button>
- <p style="margin-top:14px;font-size:13px">📌 هذه معاينة الإيموجيات. سيتم تفعيل رابط تيليجرام بعد نشر ملفات الملصقات.</p>
+ <button onclick="toggleFav(${p.id});this.textContent=favorites.includes(${p.id})?'♥ تمت الإضافة':'♡ أضف إلى المفضلة'" style="padding:12px 18px;border:0;border-radius:12px;background:#e94b91;color:white;font-weight:bold">♥ أضف إلى المفضلة</button>
+ <p style="margin-top:14px;font-size:13px">📌 هذه معاينة الإيموجيات. روابط الملصقات الفعلية تُضاف بعد نشرها على تيليجرام.</p>
  </div>`;
- modal.style.display="flex";
+ modal.style.display = "flex";
 }
 function closePackModal(){
  const m=document.getElementById("packModal");
@@ -377,53 +381,35 @@ document.getElementById("menuBtn").addEventListener("click",openMenu);
 render();
 </script>
 
+
+
+
 <script>
-let AdController = null;
-let adsunStarted = false;
+let AdsgramController = null;
 
-async function showStartupAd() {
-  if (adsunStarted) return;
-  adsunStarted = true;
-
-  try {
-    for (let i = 0; i < 20 && !window.Adsun; i++) {
-      await new Promise(resolve => setTimeout(resolve, 500));
-    }
-
-    if (!window.Adsun) {
-      console.warn("Adsun SDK لم يتم تحميله");
-      return;
-    }
-
-    AdController = window.Adsun.init({
-      blockId: "50370",
-      debug: false,
-      debugConsole: true
+try {
+  if (window.Adsgram) {
+    AdsgramController = window.Adsgram.init({
+      blockId: "int-62604",
+      debug: false
     });
-
-    [
-      "onStart", "onSkip", "onReward", "onComplete",
-      "onProgress", "onShowNextBanner", "onBannerNotFound",
-      "onNonStopShow", "onTooLongSession", "onNotSuitable",
-      "onError"
-    ].forEach(name => {
-      AdController.addEventListener(name, data => {
-        console.log("Adsun:", name, data);
-      });
-    });
-
-    const result = await AdController.show();
-    console.log("Adsun result:", result);
-
-  } catch (error) {
-    console.warn("Adsun error:", error);
   }
+} catch (error) {
+  console.warn("AdsGram initialization error:", error);
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", showStartupAd, { once: true });
-} else {
-  showStartupAd();
+async function showPackAd() {
+  if (!AdsgramController) {
+    console.warn("AdsGram غير جاهز؛ سيتم فتح الحزمة دون إعلان.");
+    return;
+  }
+
+  try {
+    const result = await AdsgramController.show();
+    console.log("AdsGram result:", result);
+  } catch (error) {
+    console.warn("AdsGram ad unavailable:", error);
+  }
 }
 </script>
 
