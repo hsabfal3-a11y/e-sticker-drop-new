@@ -500,7 +500,7 @@ async function openPack(id) {
  <div style="font-size:45px;margin:12px">${p.emoji}</div>
  <h2>${p.name}</h2>
  <p>${p.desc}</p>
- <p>🎁 ${p.items.length} Stickers</p>
+ <p>${p.items.length} Stickers</p>
  <div class="sd-sticker-grid">
  ${stickers}
  </div>
@@ -573,7 +573,7 @@ function openMenu(){
   </div>
   <div class="sd-user-card" onclick="closeMenu();showPage('profile')">
    <img id="sdUserPhoto" class="sd-user-photo" alt="صورة الحساب" hidden>
-   <div id="sdUserFallback" class="sd-user-fallback">👤</div>
+   <div id="sdUserFallback" class="sd-user-fallback">SD</div>
    <div class="sd-user-info">
     <strong id="sdUserName">مستخدم تيليجرام</strong>
     <small id="sdUserHandle">حسابك الشخصي</small>
@@ -581,9 +581,9 @@ function openMenu(){
    <span class="sd-user-arrow">‹</span>
   </div>
   <div class="sd-menu-links">
-   <button class="menu-link" onclick="closeMenu();showPage('home')"><span>⌂</span> الرئيسية</button>
-   <button class="menu-link" onclick="closeMenu();showPage('packs')"><span>▦</span> جميع الحزم</button>
-   <button class="menu-link" onclick="closeMenu();showPage('favorites')"><span>♡</span> المفضلة</button>
+   <button class="menu-link" onclick="closeMenu();showPage('home')">الرئيسية</button>
+   <button class="menu-link" onclick="closeMenu();showPage('packs')">جميع الحزم</button>
+   <button class="menu-link" onclick="closeMenu();showPage('favorites')">المفضلة</button>
    <button class="menu-link" onclick="closeMenu();showPage('profile')"><span>♙</span> حسابي</button>
   </div>
   <div class="sd-menu-footer">Sticker Drop · Telegram</div>
