@@ -116,15 +116,6 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
  background:#ffffff0b;color:#fff;font-size:18px;
 }
 .favorite.on{color:#ff65a7;border-color:#ff65a755}
-.ad-box{
- margin-top:23px;padding:17px;border-radius:18px;
- border:1px solid #20c9e955;
- background:linear-gradient(110deg,#102b48,#171c43);
- display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
-.ad-box strong{font-size:14px}
-.ad-box p{font-size:11px;color:var(--muted);margin:5px 0 0}
-.ad-symbol{font-size:30px}
 .page{display:none}
 .page.active{display:block}
 .empty{
@@ -168,8 +159,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:430px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-</head>
+</style></head>
 <body>
 <main class="app">
 <header>
@@ -209,10 +199,21 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
  <div class="section-head"><h3>🏆 أشهر الحزم</h3><button onclick="showPage('packs')">عرض الكل ←</button></div>
  <div class="packs" id="homePacks"></div>
 
- <div class="ad-box">
-  <div><strong>إعلان ممول</strong><p>مساحة إعلانية مخصصة لشبكة TADS</p></div>
-  <div class="ad-symbol">✨</div>
+ <div id="hilltop-banner" style="width:100%;min-height:250px;margin:24px auto;display:flex;justify-content:center;align-items:center;overflow:hidden;">
+  <script>
+  (function(cpywjt){
+  var d = document,
+      s = d.createElement('script'),
+      l = d.currentScript || d.scripts[d.scripts.length - 1];
+  s.settings = cpywjt || {};
+  s.src = "//honorable-panic.com/bDX.VmsTd-Gkl/0bYSWIco/aelmy9HugZXU/lCkNP/Tlcn2gN/zKcKwVMCz/MntWNyzsYS3ENazcA/zuNjwG";
+  s.async = true;
+  s.referrerPolicy = 'no-referrer-when-downgrade';
+  l.parentNode.insertBefore(s, l);
+  })({})
+  </script>
  </div>
+
 </section>
 
 <section id="packsPage" class="page">
@@ -245,7 +246,6 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 </nav>
 <div class="toast" id="toast"></div>
 
-<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <script>
 const tg = window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
@@ -371,7 +371,6 @@ async function openPack(id) {
  const p = packs.find(x => x.id === id);
  if (!p) return;
 
- await showPackAd();
 
  let modal = document.getElementById("packModal");
  if (!modal) {
@@ -455,34 +454,6 @@ loadPacks();
 
 
 
-<script>
-let AdsgramController = null;
-
-try {
-  if (window.Adsgram) {
-    AdsgramController = window.Adsgram.init({
-      blockId: "int-62711",
-      debug: false
-    });
-  }
-} catch (error) {
-  console.warn("AdsGram initialization error:", error);
-}
-
-async function showPackAd() {
-  if (!AdsgramController) {
-    console.warn("AdsGram غير جاهز؛ سيتم فتح الحزمة دون إعلان.");
-    return;
-  }
-
-  try {
-    const result = await AdsgramController.show();
-    console.log("AdsGram result:", result);
-  } catch (error) {
-    console.warn("AdsGram ad unavailable:", error);
-  }
-}
-</script>
 
 </body>
 </html>
