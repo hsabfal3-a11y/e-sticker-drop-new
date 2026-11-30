@@ -297,6 +297,7 @@ async function loadPacks(){
     items:p.stickers
    }));
 
+  packTelegramLinks = Object.fromEntries(packs.map(p => [p.id, p.telegramUrl]));
   render();
  } catch(error) {
   console.error("Sticker loading error:",error);
@@ -364,7 +365,7 @@ function toggleFav(id){
  localStorage.setItem("sd_favs",JSON.stringify(favorites));render();
 }
 // روابط حزم تيليجرام: نضيف الروابط الحقيقية بعد نشر الحزم عبر @Stickers
-const packTelegramLinks = Object.fromEntries(packs.map(p => [p.id, p.telegramUrl]));
+let packTelegramLinks = {};
 
 
 async function openPack(id) {
