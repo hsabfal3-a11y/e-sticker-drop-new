@@ -3,7 +3,7 @@
 <head>
     <meta name="97c7f1ed790c3a953a122f94ef6b5429cd56c5ba" content="97c7f1ed790c3a953a122f94ef6b5429cd56c5ba" />
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070d20">
 <title>Sticker Drop</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -17,6 +17,9 @@
   --purple:#9255ff;
   --text:#f5f7ff;
   --muted:#9eaccb;
+  --card:#111c38;
+  --border:#ffffff18;
+  --shadow:0 12px 30px #0004;
 }
 *{box-sizing:border-box}
 body{
@@ -29,7 +32,7 @@ body{
  min-height:100vh;padding-bottom:105px;
 }
 button{font:inherit;cursor:pointer}
-.app{max-width:520px;margin:auto;padding:18px 16px 25px}
+.app{width:100%;max-width:1200px;margin:auto;padding:22px 20px 30px}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{
@@ -91,7 +94,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 }
 .category .emoji{font-size:26px;display:block;margin-bottom:7px}
 .category.active{border-color:var(--cyan);background:#123d59;box-shadow:0 0 18px #16d9ed22}
-.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pack{
  min-width:0;overflow:hidden;border-radius:21px;
  background:linear-gradient(155deg,#19294e,#101a35);
@@ -131,13 +134,53 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .profile .avatar{font-size:55px}
 .profile h2{margin:10px 0 5px}
 .profile p{color:var(--muted);font-size:13px}
+
+.profile{
+ position:relative;overflow:hidden;
+ padding:35px 22px 30px;
+ background:
+  radial-gradient(ellipse at 50% 0%,#16d9ed25,transparent 65%),
+  linear-gradient(145deg,#182b52,#171b3c);
+ border:1px solid #16d9ed35;
+ box-shadow:0 16px 38px #0004;
+}
+.profile #sdProfilePhoto:not([hidden]){
+ display:block;
+ box-shadow:0 0 0 5px #16d9ed20,0 8px 25px #0005;
+}
+.profile #sdProfileFallback:not([hidden]){
+ width:96px;height:96px;
+ display:grid;place-items:center;
+ margin:0 auto 15px;
+ border-radius:50%;
+ font-size:48px;
+ background:#16d9ed18;
+ border:2px solid #16d9ed88;
+}
+.profile h2{
+ margin:12px 0 10px;
+ font-size:24px;
+ font-weight:800;
+ color:#fff;
+}
+.profile #sdProfileHandle{
+ display:inline-block;
+ padding:7px 16px;
+ border-radius:30px;
+ color:var(--cyan);
+ background:#16d9ed13;
+ border:1px solid #16d9ed35;
+ font-size:12px;
+}
+.profile p{line-height:1.9}
+
 .bottom-nav{
  position:fixed;z-index:10;bottom:0;left:0;right:0;
  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
  background:#0b1229ed;backdrop-filter:blur(20px);
  border-top:1px solid #ffffff17;
  display:flex;justify-content:space-around;
- max-width:520px;margin:auto;
+ max-width:1200px;margin:auto;
 }
 .nav-btn{
  border:0;background:none;color:#8291b5;
@@ -158,7 +201,70 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
  transition:.25s;white-space:nowrap;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:430px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:650px){.packs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.packs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:380px){.app{padding-left:11px;padding-right:11px}.packs{gap:9px}.pack-art{height:110px}}
+
+/* تحسينات التصميم */
+.pack{
+  border-color:var(--border);
+  box-shadow:var(--shadow);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.pack:active{transform:scale(.985)}
+.pack-info h4{line-height:1.6}
+.pack-info p{line-height:1.7}
+.download,.favorite,.nav-btn,.category{
+  transition:filter .2s ease,background-color .2s ease,transform .2s ease;
+}
+button:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
+@media(hover:hover){
+  .pack:hover{
+    transform:translateY(-4px);
+    border-color:#16d9ed66;
+    box-shadow:0 16px 35px #0006;
+  }
+  .download:hover{filter:brightness(1.12)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}
+
+
+.sd-modal-panel{
+  width:100%;
+  max-width:520px;
+  max-height:90vh;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:20px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+.sd-modal-panel h2{font-size:21px;line-height:1.5}
+.sd-modal-panel p{color:var(--muted);line-height:1.8}
+.sd-sticker-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(78px,1fr));
+  gap:10px;
+  margin:18px 0;
+}
+@media(max-width:380px){
+  .sd-modal-panel{padding:13px;border-radius:18px}
+  .sd-sticker-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+}
+
 </style></head>
 <body>
 <main class="app">
@@ -230,8 +336,11 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 
 <section id="profilePage" class="page">
  <div class="profile">
-  <div class="avatar">🎁</div>
-  <h2>Sticker Drop</h2>
+  <img id="sdProfilePhoto" alt="صورة الحساب"
+   style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--cyan);margin:0 auto 15px" hidden>
+  <div id="sdProfileFallback" class="avatar">🎁</div>
+  <h2 id="sdProfileName">Sticker Drop</h2>
+  <p id="sdProfileHandle">حسابك في تيليجرام</p>
   <p>مساحتك لاكتشاف أجمل ملصقات تيليجرام.</p>
   <p>استمتع بتجربة بسيطة وسريعة 💙</p>
  </div>
@@ -386,13 +495,13 @@ async function openPack(id) {
  ).join("");
 
  modal.innerHTML = `
- <div style="background:var(--card,#fff);color:var(--text,#222);width:100%;max-width:460px;max-height:90vh;overflow:auto;border-radius:22px;padding:17px;text-align:center">
+ <div class="sd-modal-panel">
  <button onclick="closePackModal()" style="float:left;border:0;background:transparent;font-size:25px;color:inherit">✕</button>
  <div style="font-size:45px;margin:12px">${p.emoji}</div>
  <h2>${p.name}</h2>
  <p>${p.desc}</p>
  <p>🎁 ${p.items.length} Stickers</p>
- <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0">
+ <div class="sd-sticker-grid">
  ${stickers}
  </div>
  <button onclick="toggleFav(${p.id});this.textContent=favorites.includes(${p.id})?'♥ Added to Favorites':'♡ Add to Favorites'"
@@ -408,7 +517,34 @@ function closePackModal(){
  const m=document.getElementById("packModal");
  if(m)m.style.display="none";
 }
+function updateTelegramProfile(){
+ const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+ const photo = document.getElementById("sdProfilePhoto");
+ const fallback = document.getElementById("sdProfileFallback");
+ const name = document.getElementById("sdProfileName");
+ const handle = document.getElementById("sdProfileHandle");
+
+ if(!user){
+  name.textContent = "زائر المتجر";
+  handle.textContent = "افتح المتجر من تيليجرام";
+  return;
+ }
+
+ name.textContent = [user.first_name,user.last_name].filter(Boolean).join(" ") || "مستخدم تيليجرام";
+ handle.textContent = user.username ? "@"+user.username : "حساب تيليجرام";
+
+ if(user.photo_url){
+  photo.src = user.photo_url;
+  photo.hidden = false;
+  fallback.hidden = true;
+ }else{
+  photo.hidden = true;
+  fallback.hidden = false;
+ }
+}
+
 function showPage(page){
+ if(page==="profile") updateTelegramProfile();
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById(page+"Page").classList.add("active");
  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
@@ -427,17 +563,50 @@ function openMenu(){
  if(!menu){
   menu=document.createElement("div");
   menu.id="sdMenu";
-  menu.style.cssText="position:fixed;inset:0;z-index:9998;background:#0008;display:flex;justify-content:flex-end";
-  menu.innerHTML=`<div style="background:var(--card,#fff);color:var(--text,#222);width:min(82%,320px);height:100%;padding:25px;box-shadow:0 0 25px #0003">
-  <button onclick="closeMenu()" style="float:left;border:0;background:transparent;font-size:25px">✕</button>
-  <h2 style="margin-top:45px">🎁 Sticker Drop</h2>
-  <p>اكتشف أجمل الإيموجيات والحزم</p><hr>
-  <button class="menu-link" onclick="closeMenu();showPage('home')">🏠 الرئيسية</button>
-  <button class="menu-link" onclick="closeMenu();showPage('packs')">🎁 جميع الحزم</button>
-  <button class="menu-link" onclick="closeMenu();showPage('favorites')">❤️ المفضلة</button>
-  <button class="menu-link" onclick="closeMenu();showPage('profile')">👤 حسابي</button>
-  <hr><p>✨ استمتع بتجربة Sticker Drop</p></div>`;
+  menu.className="sd-menu-overlay";
+  menu.setAttribute("role","presentation");
+  menu.onclick=(event)=>{if(event.target===menu)closeMenu()};
+  menu.innerHTML=`<aside class="sd-menu-panel" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية">
+  <div class="sd-menu-head">
+   <div><strong>Sticker <span>Drop</span></strong><small>اكتشف عالم الملصقات</small></div>
+   <button class="sd-menu-close" onclick="closeMenu()" aria-label="إغلاق">×</button>
+  </div>
+  <div class="sd-user-card" onclick="closeMenu();showPage('profile')">
+   <img id="sdUserPhoto" class="sd-user-photo" alt="صورة الحساب" hidden>
+   <div id="sdUserFallback" class="sd-user-fallback">👤</div>
+   <div class="sd-user-info">
+    <strong id="sdUserName">مستخدم تيليجرام</strong>
+    <small id="sdUserHandle">حسابك الشخصي</small>
+   </div>
+   <span class="sd-user-arrow">‹</span>
+  </div>
+  <div class="sd-menu-links">
+   <button class="menu-link" onclick="closeMenu();showPage('home')"><span>⌂</span> الرئيسية</button>
+   <button class="menu-link" onclick="closeMenu();showPage('packs')"><span>▦</span> جميع الحزم</button>
+   <button class="menu-link" onclick="closeMenu();showPage('favorites')"><span>♡</span> المفضلة</button>
+   <button class="menu-link" onclick="closeMenu();showPage('profile')"><span>♙</span> حسابي</button>
+  </div>
+  <div class="sd-menu-footer">Sticker Drop · Telegram</div>
+  </aside>`;
   document.body.appendChild(menu);
+ }
+ const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+ const photo = document.getElementById("sdUserPhoto");
+ const fallback = document.getElementById("sdUserFallback");
+ const name = document.getElementById("sdUserName");
+ const handle = document.getElementById("sdUserHandle");
+
+ if(tgUser){
+  name.textContent = [tgUser.first_name,tgUser.last_name].filter(Boolean).join(" ") || "مستخدم تيليجرام";
+  handle.textContent = tgUser.username ? "@"+tgUser.username : "حساب تيليجرام";
+  if(tgUser.photo_url){
+   photo.src = tgUser.photo_url;
+   photo.hidden = false;
+   fallback.hidden = true;
+  }
+ }else{
+  name.textContent = "زائر المتجر";
+  handle.textContent = "افتح المتجر من تيليجرام";
  }
  menu.style.display="flex";
 }
@@ -446,7 +615,87 @@ function closeMenu(){
  if(m)m.style.display="none";
 }
 const menuStyle=document.createElement("style");
-menuStyle.textContent=".menu-link{display:block;width:100%;text-align:right;padding:15px;margin:8px 0;border:0;border-radius:12px;background:#8881;color:inherit;font-size:16px;font-weight:bold}";
+menuStyle.textContent=`
+.sd-menu-overlay{
+ position:fixed;inset:0;z-index:9998;
+ display:flex;justify-content:flex-start;
+ background:#020817aa;backdrop-filter:blur(5px);
+}
+.sd-menu-panel{
+ width:min(84%,340px);height:100%;padding:24px 19px;
+ display:flex;flex-direction:column;
+ background:linear-gradient(160deg,#142448,#0c1530 75%);
+ color:var(--text);border-right:1px solid #ffffff18;
+ box-shadow:0 0 35px #0008;
+ animation:sd-menu-in .22s ease-out;
+}
+.sd-menu-head{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:8px 3px 22px;border-bottom:1px solid var(--border);
+}
+.sd-menu-head strong{font-size:20px;font-weight:900}
+.sd-menu-head strong span{color:var(--cyan)}
+.sd-menu-head small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.sd-menu-close{
+ width:38px;height:38px;border-radius:12px;
+ border:1px solid var(--border);background:#ffffff0b;
+ color:var(--text);font-size:25px;
+}
+.sd-user-card{
+ display:flex;align-items:center;gap:12px;
+ margin-top:20px;padding:14px;
+ border:1px solid #16d9ed35;border-radius:16px;
+ background:linear-gradient(120deg,#16d9ed18,#ffffff08);
+ cursor:pointer;
+}
+.sd-user-photo,.sd-user-fallback{
+ width:49px;height:49px;flex:0 0 49px;
+ border-radius:50%;object-fit:cover;
+}
+.sd-user-fallback{
+ display:grid;place-items:center;
+ background:#16d9ed20;color:var(--cyan);font-size:25px;
+}
+.sd-user-info{min-width:0;flex:1}
+.sd-user-info strong{
+ display:block;font-size:14px;overflow:hidden;
+ text-overflow:ellipsis;white-space:nowrap;
+}
+.sd-user-info small{
+ display:block;color:var(--muted);font-size:11px;margin-top:5px;
+}
+.sd-user-arrow{font-size:25px;color:var(--cyan)}
+.sd-menu-links{display:grid;gap:10px;margin-top:20px}
+.menu-link{
+ display:block;width:100%;text-align:right;padding:15px;
+ border:1px solid #ffffff12;border-radius:13px;
+ background:#ffffff09;color:var(--text);
+ font-size:15px;font-weight:750;
+}
+.menu-link{
+ display:flex;align-items:center;gap:13px;
+ text-align:right;cursor:pointer;
+}
+.menu-link span{
+ display:grid;place-items:center;
+ width:35px;height:35px;flex:0 0 35px;
+ border-radius:10px;background:#16d9ed18;
+ color:var(--cyan);font-size:21px;
+}
+.menu-link:active{background:#16d9ed20;border-color:#16d9ed66;transform:scale(.98)}
+.sd-menu-footer{
+ margin-top:auto;padding:17px 4px 8px;
+ color:var(--muted);font-size:11px;
+ border-top:1px solid var(--border);
+}
+@keyframes sd-menu-in{
+ from{transform:translateX(25px);opacity:.5}
+ to{transform:translateX(0);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .sd-menu-panel{animation:none}
+}
+`;
 document.head.appendChild(menuStyle);
 document.getElementById("menuBtn").addEventListener("click",openMenu);
 loadPacks();
